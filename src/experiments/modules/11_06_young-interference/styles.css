@@ -1,0 +1,4 @@
+/* GĐ1 diagnostic only; no legacy UI/geometry changes. */
+.wave-gd1-phase { padding: clamp(12px, 3vw, 32px); max-width: 900px; margin: 0 auto; display: grid; gap: 16px; }
+.wave-gd1-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.wave-gd1-runtime { display: grid; place-content: center; text-align: center; gap: 12px; min-height: 180px; height: 100%; padding: 16px; }

@@ -7,6 +7,15 @@ import {
   getExperimentEntryPath,
 } from './core/routing'
 
+import SoundFrequencyRoutes from './modules/11_05_sound-frequency/routes'
+import { moduleMeta as SoundFrequencyMeta, modulePhases as SoundFrequencyPhases } from './modules/11_05_sound-frequency/model/data'
+import YoungInterferenceRoutes from './modules/11_06_young-interference/routes'
+import { moduleMeta as YoungInterferenceMeta, modulePhases as YoungInterferencePhases } from './modules/11_06_young-interference/model/data'
+import StandingWaveRoutes from './modules/11_07_standing-wave/routes'
+import { moduleMeta as StandingWaveMeta, modulePhases as StandingWavePhases } from './modules/11_07_standing-wave/model/data'
+import SoundSpeedRoutes from './modules/11_08_sound-speed/routes'
+import { moduleMeta as SoundSpeedMeta, modulePhases as SoundSpeedPhases } from './modules/11_08_sound-speed/model/data'
+
 // Template
 import templateRoutes from './modules/_template/routes'
 import {
@@ -127,3 +136,11 @@ export function getExperimentRuntimePath(
 
   return getExperimentEntryPath(module.meta.slug)
 }
+
+// GĐ1 diagnostics: not public runtime registrations.
+export const developmentExperimentModules: readonly ExperimentModuleRegistration[] = import.meta.env.DEV ? [
+  { meta: SoundFrequencyMeta, phases: SoundFrequencyPhases, routes: SoundFrequencyRoutes, implementation: 'native' },
+  { meta: YoungInterferenceMeta, phases: YoungInterferencePhases, routes: YoungInterferenceRoutes, implementation: 'native' },
+  { meta: StandingWaveMeta, phases: StandingWavePhases, routes: StandingWaveRoutes, implementation: 'native' },
+  { meta: SoundSpeedMeta, phases: SoundSpeedPhases, routes: SoundSpeedRoutes, implementation: 'native' },
+] : []

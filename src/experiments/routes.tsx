@@ -2,11 +2,11 @@
 import { Navigate } from 'react-router'
 import type { RouteObject } from 'react-router'
 
-import { experimentModules } from './registry'
+import { experimentModules, developmentExperimentModules } from './registry'
 
 
 const moduleRoutes: RouteObject[] =
-  experimentModules.flatMap(
+  [...experimentModules, ...developmentExperimentModules].flatMap(
     (module) => module.routes,
   )
 
