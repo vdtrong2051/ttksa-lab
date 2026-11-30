@@ -4,6 +4,7 @@ import type { YoungInterferenceController } from './controller/useYoungInterfere
 
 export const YoungInterferenceSessionContext = createExperimentSessionContext<{
   controller: YoungInterferenceController
+  attachPractice: (el: HTMLDivElement | null) => void
   navigation: ExperimentNavigation
 }>()
 export function useYoungInterferenceSession() {
