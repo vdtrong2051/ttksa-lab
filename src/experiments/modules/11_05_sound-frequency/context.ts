@@ -5,6 +5,7 @@ import type { SoundFrequencyController } from './controller/useSoundFrequencyCon
 export const SoundFrequencySessionContext = createExperimentSessionContext<{
   controller: SoundFrequencyController
   navigation: ExperimentNavigation
+  setScopeCanvas: (canvas: HTMLCanvasElement | null) => void
 }>()
 export function useSoundFrequencySession() {
   return useExperimentSession(SoundFrequencySessionContext, 'sound-frequency')
