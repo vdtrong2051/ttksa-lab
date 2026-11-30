@@ -4,6 +4,9 @@ import type {
   GradeLevel,
 } from './types'
 
+import {
+  getExperimentRuntimePath,
+} from '../experiments/registry'
 
 export const curriculum: GradeCurriculum[] = [
   // =========================================================
@@ -55,9 +58,6 @@ export const curriculum: GradeCurriculum[] = [
             status: 'ready',
 
             accent: 'amber',
-
-            runtimePath:
-              '/lab/harmonic-motion/intro',
           },
 
           {
@@ -77,9 +77,6 @@ export const curriculum: GradeCurriculum[] = [
             status: 'ready',
 
             accent: 'rose',
-
-            runtimePath:
-              '/lab/damped-oscillation/intro',
           },
 
           {
@@ -99,9 +96,6 @@ export const curriculum: GradeCurriculum[] = [
             status: 'ready',
 
             accent: 'orange',
-
-            runtimePath:
-              '/lab/forced-resonance/intro',
           },
  
           {
@@ -119,11 +113,21 @@ export const curriculum: GradeCurriculum[] = [
             status: 'ready',
 
             accent: 'rose',
-
-            // Chỉ bật khi cả sáu phase đã hoàn chỉnh.
-            runtimePath: '/lab/seismograph/intro',
           },
 
+        ],
+      },
+      {
+        id: 'grade-11-wave',
+        slug: 'song',
+        title: 'Sóng',
+        icon: 'waves',
+        theme: 'sky',
+        experiments: [
+          { slug: 'sound-frequency', title: "Đo tần số sóng âm", icon: 'waves', tag: "Đo tần số", description: "Khảo sát tần số âm bằng âm thoa và dao động kí.", status: 'ready', accent: 'cyan' },
+          { slug: 'young-interference', title: "Giao thoa ánh sáng – Khe Young", icon: 'waves', tag: "Giao thoa", description: "Khảo sát hệ vân giao thoa ánh sáng qua hai khe.", status: 'ready', accent: 'violet' },
+          { slug: 'standing-wave', title: "Sóng dừng trên dây và ống khí", icon: 'waves', tag: "Sóng dừng", description: "Khảo sát điều kiện cộng hưởng, nút và bụng sóng.", status: 'ready', accent: 'teal' },
+          { slug: 'sound-speed', title: "Đo tốc độ truyền âm", icon: 'waves', tag: "Đo vận tốc", description: "Xác định tốc độ truyền âm bằng cộng hưởng cột khí.", status: 'ready', accent: 'sky' },
         ],
       },
     ],
@@ -352,9 +356,6 @@ export const curriculum: GradeCurriculum[] = [
 
             accent:
               'sky',
-
-            runtimePath:
-              '/lab/boyle/intro',
           },
 
           {
@@ -602,7 +603,10 @@ export const curriculum: GradeCurriculum[] = [
 export function getExperimentAvailability(
   experiment: Experiment,
 ): 'live' | 'integrating' | 'planned' {
-  if (experiment.runtimePath?.trim()) {
+  const runtimePath =
+    getExperimentRuntimePath(experiment.slug)
+
+  if (runtimePath) {
     return 'live'
   }
 
@@ -612,6 +616,7 @@ export function getExperimentAvailability(
 
   return 'planned'
 }
+
 
 export function getGradeCurriculum(
   grade: GradeLevel,

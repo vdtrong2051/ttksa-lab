@@ -5,7 +5,6 @@ import {
 
 import {
   Outlet,
-  useLocation,
 } from 'react-router'
 
 import 'katex/dist/katex.min.css'
@@ -16,19 +15,18 @@ import ExperimentViewShell from '../../core/ExperimentViewShell'
 import SimulationErrorBoundary from '../../core/SimulationErrorBoundary'
 
 import {
-  useExperimentNavigation,
+  useExperimentSessionRoute,
 } from '../../core/navigation'
-
-import {
-  getExperimentPhaseFromPathname,
-  initialExperimentPhase,
-} from '../../core/routing'
 
 import {
   HarmonicMotionSessionContext,
 } from './context'
 
-import Experiment from './legacy/Experiment'
+import HarmonicMotionRuntime from './simulation/HarmonicMotionRuntime'
+
+import {
+  useHarmonicMotionController,
+} from './controller/useHarmonicMotionController'
 
 import {
   harmonicMotionMeta,
@@ -39,24 +37,16 @@ import './styles.css'
 
 
 export default function HarmonicMotionSessionLayout() {
-  const location =
-    useLocation()
+  const {
+    activePhase,
+    isPractice,
+    navigation,
+  } = useExperimentSessionRoute(
+    harmonicMotionMeta.slug,
+  )
 
-  const activePhase =
-    getExperimentPhaseFromPathname(
-      location.pathname,
-    ) ??
-    initialExperimentPhase
-
-  const navigation =
-    useExperimentNavigation(
-      harmonicMotionMeta.slug,
-      activePhase,
-    )
-
-  const isPractice =
-    activePhase ===
-    'practice'
+  const controller =
+    useHarmonicMotionController()
 
   const [
     runtimeMounted,
@@ -113,6 +103,7 @@ export default function HarmonicMotionSessionLayout() {
     <HarmonicMotionSessionContext.Provider
       value={{
         navigation,
+        controller,
       }}
     >
       <ExperimentShell
@@ -145,14 +136,9 @@ export default function HarmonicMotionSessionLayout() {
                 }
               >
                 <div className="harmonic-motion-runtime">
-                  <Experiment
-                    onPrev={
-                      navigation.previous
-                    }
-                    onNext={
-                      navigation.next
-                    }
-                  />
+                  <div className="relative h-full w-full overflow-hidden bg-[#020617] text-slate-100">
+                    <HarmonicMotionRuntime controller={controller} />
+                  </div>
                 </div>
               </ExperimentRuntimeHost>
             </SimulationErrorBoundary>
