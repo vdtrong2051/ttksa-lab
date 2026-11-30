@@ -1,29 +1,23 @@
-import { Outlet } from 'react-router'
+import {useState,useCallback,useRef} from 'react'
+import {Outlet} from 'react-router'
 import ExperimentRuntimeHost from '../../core/ExperimentRuntimeHost'
 import ExperimentShell from '../../core/ExperimentShell'
 import ExperimentViewShell from '../../core/ExperimentViewShell'
-import { useExperimentSessionRoute } from '../../core/navigation'
-import { StandingWaveSessionContext } from './context'
-import { useStandingWaveController } from './controller/useStandingWaveController'
-import { moduleMeta, modulePhases } from './model/data'
+import SimulationErrorBoundary from '../../core/SimulationErrorBoundary'
+import {useExperimentSessionRoute} from '../../core/navigation'
+import {StandingWaveSessionContext} from './context'
+import {useStandingWaveController} from './controller/useStandingWaveController'
+import {moduleMeta,modulePhases} from './model/data'
 import StandingWaveRuntime from './simulation/StandingWaveRuntime'
 import './styles.css'
-
-export default function StandingWaveSessionLayout() {
-  const { activePhase, isPractice, navigation } = useExperimentSessionRoute(moduleMeta.slug)
-  const controller = useStandingWaveController()
-  return (
-    <StandingWaveSessionContext.Provider value={{ controller, navigation }}>
-      <ExperimentShell meta={moduleMeta} backTo="/experiments/11/song">
-        <ExperimentViewShell experimentSlug={moduleMeta.slug} phases={modulePhases}
-          activePhase={activePhase} isPractice={isPractice}
-          utilityActions={<button type="button" className="experiment-lab-button" onClick={controller.resetSession}>Đặt lại phiên kiểm thử</button>}
-          persistentRuntime={<ExperimentRuntimeHost active={isPractice}>
-            <StandingWaveRuntime count={controller.state.diagnosticCount} />
-          </ExperimentRuntimeHost>}>
-          <Outlet />
-        </ExperimentViewShell>
-      </ExperimentShell>
-    </StandingWaveSessionContext.Provider>
-  )
+export default function StandingWaveSessionLayout(){
+ const {activePhase,isPractice,navigation}=useExperimentSessionRoute(moduleMeta.slug)
+ const phaseRef=useRef(0)
+ const canvas2DRef=useRef<HTMLCanvasElement|null>(null)
+ const resetVisualPhase=useCallback(()=>{phaseRef.current=0},[])
+ const attachDiagram=useCallback((el:HTMLCanvasElement|null)=>{canvas2DRef.current=el},[])
+ const controller=useStandingWaveController(isPractice,resetVisualPhase)
+ const [visited,setVisited]=useState(isPractice)
+ const attach=useCallback((el:HTMLDivElement|null)=>{if(el)setVisited(true)},[])
+ return <StandingWaveSessionContext.Provider value={{controller,navigation,attachPractice:attach,attachDiagram}}><ExperimentShell meta={moduleMeta}><ExperimentViewShell experimentSlug={moduleMeta.slug} phases={modulePhases} activePhase={activePhase} isPractice={isPractice} utilityActions={<button type="button" className="experiment-lab-button" onClick={()=>{if(window.confirm('Đặt lại toàn bộ phiên thí nghiệm?'))controller.resetSession()}}>Đặt lại phiên</button>} persistentRuntime={<ExperimentRuntimeHost active={isPractice} mounted={visited}><SimulationErrorBoundary><StandingWaveRuntime controller={controller} active={isPractice} phaseRef={phaseRef} canvas2DRef={canvas2DRef}/></SimulationErrorBoundary></ExperimentRuntimeHost>}><Outlet/></ExperimentViewShell></ExperimentShell></StandingWaveSessionContext.Provider>
 }
