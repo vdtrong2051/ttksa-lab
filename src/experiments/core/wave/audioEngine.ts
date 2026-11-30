@@ -36,10 +36,16 @@ export function createAudioEngine() {
     }
     catch (error) { if (voice?.oscillator === oscillator) voice = undefined; oscillator.disconnect(); gain.disconnect(); throw error; }
   }
+  function updateTone(frequencyHz: number, volume: number) {
+    if (!Number.isFinite(frequencyHz) || frequencyHz <= 0 || !Number.isFinite(volume) || volume < 0 || volume > 0.2) throw new RangeError("Invalid tone parameters");
+    if (!voice || !context) return;
+    voice.oscillator.frequency.setTargetAtTime(frequencyHz, context.currentTime, 0.025);
+    voice.gain.gain.setTargetAtTime(volume, context.currentTime, 0.04);
+  }
   async function dispose() {
     if (disposed) return;
     disposed = true; stop(); const active = context; context = undefined;
     if (active && active.state !== "closed") await active.close();
   }
-  return { play, stop, dispose };
+  return { play, stop, dispose, updateTone };
 }
