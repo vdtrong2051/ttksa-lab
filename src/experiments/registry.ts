@@ -105,6 +105,10 @@ export const experimentModules = [
     routes: seismographRoutes,
     implementation: 'native',
   },
+  { meta: SoundFrequencyMeta, phases: SoundFrequencyPhases, routes: SoundFrequencyRoutes, implementation: 'native' },
+  { meta: YoungInterferenceMeta, phases: YoungInterferencePhases, routes: YoungInterferenceRoutes, implementation: 'native' },
+  { meta: StandingWaveMeta, phases: StandingWavePhases, routes: StandingWaveRoutes, implementation: 'native' },
+  { meta: SoundSpeedMeta, phases: SoundSpeedPhases, routes: SoundSpeedRoutes, implementation: 'native' },
 ] satisfies readonly ExperimentModuleRegistration[]
 
 
@@ -137,10 +141,4 @@ export function getExperimentRuntimePath(
   return getExperimentEntryPath(module.meta.slug)
 }
 
-// GĐ1 diagnostics: not public runtime registrations.
-export const developmentExperimentModules: readonly ExperimentModuleRegistration[] = import.meta.env.DEV ? [
-  { meta: SoundFrequencyMeta, phases: SoundFrequencyPhases, routes: SoundFrequencyRoutes, implementation: 'native' },
-  { meta: YoungInterferenceMeta, phases: YoungInterferencePhases, routes: YoungInterferenceRoutes, implementation: 'native' },
-  { meta: StandingWaveMeta, phases: StandingWavePhases, routes: StandingWaveRoutes, implementation: 'native' },
-  { meta: SoundSpeedMeta, phases: SoundSpeedPhases, routes: SoundSpeedRoutes, implementation: 'native' },
-] : []
+export const developmentExperimentModules: readonly ExperimentModuleRegistration[] = []
